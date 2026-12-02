@@ -14,6 +14,7 @@ The system combines an information server, a Smart Cup-holder Module (ESP32 with
 | `oak9lib-main/` | OAK9 Python library provided by the course instructors to control the robot (see its own `LICENSE`) |
 | `Graficas/` | Plots generated from the experiments |
 | `Plantilla/`, `txt/` | Paper template and drafts |
+| `Plantilla/`, `txt/` | Load Cell Code and Schematic diagram |
 
 ## Running the server
 
