@@ -36,6 +36,14 @@ Main endpoints: `GET /status`, `POST /orders`, `GET /orders`, `GET /orders/{id}`
 Code Load cell, developed using an ESP32 and the HX711 sensor. It measures the weight of the cup, identifies the type of coffee based on predefined weight ranges, and sends the information to the server via Wi-Fi.
 The schematic includes a load cell connected to the HX711 amplifier and ADC, an ESP32-WROOM-32 microcontroller for data processing and wireless communication, a USB-C charging interface, a 3.7 V battery, an MT3608 boost converter, a power switch, and an RGB LED for visual indication.
 
+Code implementation requires adjustments according to the hardware specifications of the selected components and the software architecture. Load cell calibration can be performed using any of the example sketches included in the HX711 Arduino Library, applying known reference weights to establish the appropriate measurement ranges.
+
+For network connectivity, the SSID and corresponding password must be configured in the .ino source file. Furthermore, a static IP address must be assigned to the module to enable proper identification and communication with the server.
+
+## Assembly
+
+CAD files, using the software SolidWorks 2026 the structure of the Smart_CupHolder where designed. The tolerances may depend on the configuration of the 3D printer in question, for this proyecto a tolerance of +-0.5mm was considered. The filament is up to personal preferences. The general dimensions specified in the technical drawing included in the PDF document must be taken into account to avoid tipping or unstable structures.
+
 ## Authors
 
 Adrián R. Oviedo Norieda, Alexis E. Hernández Paredes, César A. Solano Chávez, Mauricio Pérez Narváez and Raúl Bracamontes Plasencia. Supervised by Jorge A. Lizárraga and Graciela Baca, with Luis Enrique González-Jiménez and Luis F. Luque-Vega.
