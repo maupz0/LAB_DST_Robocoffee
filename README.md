@@ -14,7 +14,7 @@ The system combines an information server, a Smart Cup-holder Module (ESP32 with
 | `oak9lib-main/` | OAK9 Python library provided by the course instructors to control the robot (see its own `LICENSE`) |
 | `load_cell_module/` | Load cell code and schematic diagram |
 | `Data/` | Data and results of the tests |
-| `Plots/` | Plots generated from the experiments |
+| `Plots/` | Plots generated from the experiments and the respective codes used |
 | `Matlab Sim/` | Simulated trajectory of the OAK9 (MATLAB) |
 | `Industrial Part Files/` | Files and results of the industrial ambit |
 | `Paper_Final/` | Final version of the paper |
