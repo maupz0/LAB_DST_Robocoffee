@@ -12,7 +12,7 @@ The system combines an information server, a Smart Cup-holder Module (ESP32 with
 | `testing/` | Scripts used to move, calibrate and test the OAK9 (straight-line and turn tests, IMU calibration, plots) |
 | `oak9lib-main/` | OAK9 Python library provided by the course instructors to control the robot (see its own `LICENSE`) |
 | `Graficas/` | Plots generated from the experiments |
-| `Plantilla/`, `txt/`, `borroador_methods.txt` | Paper template and drafts |
+| `Plantilla/`, `txt/` | Paper template and drafts |
 
 ## Running the server
 
