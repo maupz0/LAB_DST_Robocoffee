@@ -8,6 +8,7 @@ The system combines an information server, a Smart Cup-holder Module (ESP32 with
 
 | Folder / file | Content |
 |---|---|
+| `Assembly/` | CAD files (SolidWorks): SLDPRT2026, module structure and general dimensions |
 | `server/` | Information server (FastAPI): orders, robot state machine and cup-holder events |
 | `testing/` | Scripts used to move, calibrate and test the OAK9 (straight-line and turn tests, IMU calibration, plots) |
 | `oak9lib-main/` | OAK9 Python library provided by the course instructors to control the robot (see its own `LICENSE`) |
