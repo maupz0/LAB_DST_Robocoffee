@@ -42,6 +42,8 @@ For network connectivity, the SSID and corresponding password must be configured
 
 ## Assembly
 
+Here you will find the CAD files that where used to manufacture the structure of the Smart_CupHolder. Most of the files are developed in Solidworks 2026. Either way the .stl file of each component is uploaded and a technical draw of the general dimensions.
+
 CAD files, using the software SolidWorks 2026 the structure of the Smart_CupHolder where designed. The tolerances may depend on the configuration of the 3D printer in question, for this proyecto a tolerance of +-0.5mm was considered. The filament is up to personal preferences. The general dimensions specified in the technical drawing included in the PDF document must be taken into account to avoid tipping or unstable structures.
 
 ## Authors
