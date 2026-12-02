@@ -1,0 +1,623 @@
+%=================================================================
+% IEEE "RECIPE-STYLE" TEMPLATE -- LabDST
+%=================================================================
+% What this is:
+%   This template uses the CLASS and SYNTAX of IEEEtran (the same
+%   one IEEE itself uses), but organizes the content with the KEY
+%   SECTION STRUCTURE that MDPI uses (Introduction, Materials and
+%   Methods, Design and Implementation, Results, Discussion,
+%   Conclusions), because that structure explicitly explains WHAT
+%   each section must contain -- not just how the LaTeX code works.
+%
+% Language:
+%   The paper must be written entirely in English. This was decided
+%   so the work can reach an international audience and match the
+%   language IEEE venues expect. Keep the whole document in a single
+%   language -- do not mix English and Spanish anywhere in the file,
+%   including these instructions, figure/table captions, and code
+%   comments.
+%
+% How to use it:
+%   1. Every section below already contains guidance text explaining
+%      what should go in that part of the paper. Replace it with your
+%      actual content as you write.
+%   2. The example figure uses fig1.png (already included in this
+%      same folder). Replace it with your own figure, or add more
+%      figures using the same block as a model.
+%   3. The bibliography is EXTERNAL: it is defined in bibliography.bib
+%      (in this same folder), and sources are cited with \cite{key}.
+%      Do not type references by hand inside the .tex file.
+%   4. Compile with pdflatex + bibtex/biber + pdflatex + pdflatex
+%      (or "latexmk -pdf") so citations and the bibliography are
+%      generated correctly.
+%   5. Delete Section 0 ("How to Use This Template") completely
+%      before submitting the final version: it is instructional only
+%      and must not appear in the finished paper.
+%=================================================================
+
+\documentclass[lettersize,journal]{IEEEtran}
+%--------------------
+% Most common class options (uncomment/change as needed):
+%--------------------
+% [journal]     -> journal article (default format of this template)
+% [conference]  -> conference paper
+% [10pt,journal,compsoc] -> Computer Society journal article
+% [9pt,technote]         -> brief note / correspondence
+% Full option reference: see "IEEE Paper Template/main.tex"
+% (the official IEEEtran guide) in the sibling folder of this template.
+
+\usepackage{amsmath,amsfonts}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{balance}
+
+\begin{document}
+
+%=================================================================
+% Title: it should be clear, specific, and avoid mathematical or
+% chemical formulas whenever possible. A good title lets someone
+% outside the project understand what the work is about without
+% reading the rest of the document.
+\title{Robocoffe}
+
+\author{Oviedo Norieda Adrian Rodrigo, Hernández Paredes Alexis Emanuel, Solano Chavez César Alberto, Perez Narvaez Mauricio, Bracamontes Plasencia Raul, Jorge A. Lizarraga, Graciela Baca, Luis Enrique González-Jiménez and Luis F. Luque-Vega
+\thanks{The authors are with the Department of Technological and
+Industrial Processes, ITESO, Tlaquepaque 45604, Jalisco, Mexico.}}
+
+\markboth{Lab DST}%
+{Lizarraga \MakeLowercase{\textit{et al.}}: Short paper title}
+
+\maketitle
+
+%=================================================================
+\begin{abstract}
+The abstract is a single paragraph of 150--250 words, written last,
+once results already exist. It must be an objective synthesis of the
+whole paper, without stating conclusions that are not supported in the
+body of the text. Even though it has no visible subheadings, draft it
+following this internal structure: \\
+(1) \textbf{Context}: what question or need motivates the work? \\
+(2) \textbf{Methods}: what was done to address it? (approach,
+materials, main methods, in 1-2 lines). \\
+(3) \textbf{Results}: what was found? (the main findings, with
+concrete data if possible). \\
+(4) \textbf{Conclusion}: what does that finding imply? \\
+Avoid mathematical or chemical formulas inside the abstract.
+\end{abstract}
+
+\begin{IEEEkeywords}
+keyword 1, keyword 2, keyword 3 (3 to 6 terms specific to the
+topic of the paper, yet reasonably common within the discipline --
+they help other researchers find the work).
+\end{IEEEkeywords}
+
+
+%=================================================================
+\section{Introduction}
+
+\subsection{Problem Statement}
+\IEEEPARstart{I}{n} the conventional coffe shop service system, the customer must complete an 11-step process that typically requires leaving their table to place and collect their order. This interruption represents a constant source of friction within their workday.
+
+\textbf{Technical Objetctive}
+
+To propose an automated ordering and delivery logistics model in which the customer places an order directly from their table (conceived as a coworking workstation), beverage preparation remains the responsibility of coffee shop staff, and delivery is performed autonomously through Robocoffee units operating on predefined routes, with the possibility of dividing the space into sections served by multiple robots to scale service capacity.
+
+Research Questions: 
+
+% IEEE journal papers open the first paragraph with a drop-cap letter
+% via \IEEEPARstart. Keep this wrapper when you replace the guidance
+% text below with your actual first paragraph.
+
+\begin{itemize}
+\item How do total cycle time and customer satisfaction change when the steps that currently require customer movement are removed from the process?
+\item Is it viable to divide the coffee shop space into sections served by multiple robots following fixed routes, and what impact does this have on simultaneous service capacity?
+\item How does this automated delivery model compare to the current staff-dependent model in terms of the predefined KPIs (table-side delivery, time compliance, and interruptions)?
+\end{itemize}
+
+\subsection{Guiding Research Question and Proposed Product}
+
+Guiding Question:
+ Is it feasible to redesign a coffee shop ordering and delivery system so that customers receive their orders without leaving their workstation, by automating the delivery stage through mobile robots?
+
+ Proposed Product:
+ An automated ordering and delivery system for coffee shops oriented toward coworking spaces, in which customers order directly from their table and receive their coffee through Robocoffee units operating on fixed routes within designated sections, eliminating the movement and waiting currently required of customers.
+
+ \subsection{Guided Observation and Functional Breakdown of the Demonstrator Module}
+By observing the coffee shop production and service system, the 11 identified processes can be grouped into five functional blocks, each with a different level of human dependency:
+
+\begin{itemize}
+    \item Ordering Block (Step 1)
+ Currently requires the customer to physically approach the ordering counter. This is the first intervention point of the proposal: the process is transferred to an interface located at the table/workstation.
+    \item Payment Validation Block (Steps 2–3)
+ Verification and payment collection; this can remain linked to the new ordering interface without requiring customer movement.
+    \item Production Block (Steps 4–6)
+ Preparation queue, beverage preparation, and quality control. This remains the responsibility of coffee shop staff and is not automated in this proposal.
+    \item Delivery Block (Steps 7–9)
+ Assignment, transportation, and physical delivery. This is the second intervention point: the human delivery worker is replaced by Robocoffee units operating on fixed routes, with the space divided into sections to serve multiple tables in parallel.
+    \item Closing Block (Steps 10–11)
+ Delivery confirmation and transaction logging. This may be partially automated (for example, through a sensor or customer interaction with the table interface) to complete the cycle without additional staff intervention.
+
+ Of the five blocks, the proposal directly intervenes in Blocks 1 (ordering) and 4 (delivery), which are the two stages where the customer is currently required to move or wait standing.
+ 
+\end{itemize}
+
+\subsection{Context Diagram, Stakeholder Map, Problem Tree, and Function Matrix}
+
+Stakeholder Map:
+\begin{itemize}
+    \item Customer: Remains at their table/workstation throughout the entire cycle.
+    \item Ordering and Payment System: Table-side interface replacing face-to-face interaction at the cashier.
+    \item Barista / Production Staff: Unchanged; continues preparing beverages.
+    \item Route Assignment System: Determines which Robocoffee unit serves each section/table.
+    \item Robocoffee Units: Perform physical deliveries within assigned sections.
+    \item Floor Staff: Supervision and exception handling (failed Step 10, route obstacles, etc.).    
+\end{itemize}
+
+roblem Tree (Draft)
+
+Root Problem:
+ The customer must interrupt their activity (remote work) to request and/or receive their coffee.
+
+Causes:
+\begin{itemize}
+    \item In-person ordering process.
+    \item Delivery dependent on human staff with variable availability.
+\end{itemize}
+
+Effects:
+\begin{itemize}
+    \item Loss of productive time for the customer.
+    \item Friction in the user experience.
+    \item Reduced consumption frequency among home office and coworking users.
+\end{itemize}
+
+
+
+
+
+Citation example: citing a source \cite{placeholder2026}. To cite
+several sources at once: \cite{placeholder2026,placeholder-conf-2026}.
+A closing paragraph that "summarizes the structure of the paper" is
+not required unless your journal/course explicitly asks for it.
+
+\subsection{Related Work}
+
+Summarize the state of the art relevant to this paper: similar
+robots or devices, similar methodologies, or comparable solutions
+already reported in the literature. For each relevant reference,
+briefly state what it solved and what it left open, citing the source
+with \textbackslash cite\{\}. Close the subsection by clarifying how
+this work differs from, extends, or builds on that prior work -- this
+is what justifies the contribution claimed in the objective above.
+
+\begin{table}[!h]
+\centering
+\caption{Function Matrix}
+\label{tab1}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Function} & \textbf{Current Responsible} & \textbf{Proposed Responsible} \\
+\hline
+Receive order & Customer walsk & Customer orders from\\
+& to cashier & their table\\
+\hline
+Validate and & Cashier & Table-side payment system \\
+process payment & & \\
+\hline
+Prepare beverage & Barista & Barista (unchanged)\\
+\hline
+Verify quality & Barista & Barista (unchanged)\\
+\hline
+Assign delivery & System Delivery & System Robocoffe\\
+& worker & \\
+\hline
+Transport order & Human delivery & Robocoffe (fixed route)\\
+& worker & \\
+\hline
+Physically deliver & Delivery worker & Robocoffe\\
+order & & \\
+\hline
+Confirm receipt & Customer at time  & Customer from their table \\
+& of delivery & (sensor or interface)\\
+\hline
+Log Completion & System & Systema (unchanged)\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Observation Log and Opportunity List}
+\begin{table}[!h]
+\centering
+\caption{Observation Log Draft}
+\label{tab1}
+\begin{tabular}{|p{1.8cm}|p{3cm}|p{2.1cm}|}
+\hline
+\textbf{Observed Step} & \textbf{Observation} & \textbf{Identified Friction} \\
+\hline
+1. Ordered Request & Customer must walk to the cashier to place an order & Interrupts their activity at the table \\
+\hline
+4. Preparation queue & Customer waits standing or returns to their table without knowing the exact preparation time & Uncertainty regarding order readiness \\
+\hline
+7–9. Assignment, transport, and delivery & A human delivery worker must be available; their pace varies with workload& Inconsistent delivery times during peak hours\\
+\hline
+10. Receipt confirmation & Customer must be attentive to receive the order at the time of delivery & Depends on the customer’s immediate availability \\
+\hline
+\end{tabular}
+\end{table}
+
+Identified Opportunities
+\begin{itemize}
+    \item Remote ordering from the table: Eliminate customer movement when placing an order (Step 1).
+    \item Section-based automated delivery: Replace human delivery workers with Robocoffee units following fixed routes, enabling parallel service to multiple tables without relying on a single person's availability (Steps 7–9).
+    \item Real-time estimated delivery notifications: Provide customers with visibility into the status of their order without requiring them to ask or wait standing (supports Step 4).
+    \item Receipt confirmation without immediate customer intervention: Through sensors or a table interface, reducing dependency on the customer being immediately available to receive the order (Step 10).
+    \item Section-based scalability: Divide the physical space into zones served by multiple Robocoffee units, allowing service capacity growth without increasing floor staff.
+\end{itemize}
+
+\subsection{Related Work}
+The literature relevant to this proposal can be grouped into three research streams that have largely evolved independently.\\
+
+Individual Delivery Robots in Restaurants and Coffee Shops
+
+Several low-cost waiter robot developments employ physical floor lines and RFID technology to identify destination tables, delivering beverages or light orders from the kitchen to customers. More recent versions of this approach report an average table-identification error of only 5\% using RFID and infrared line-following sensors. While this solves basic robot navigation, it remains limited to a single robot operating one table at a time, without fleet coordination.
+
+Remote Ordering Systems (QR/App-Based)
+
+Focuses on enabling customers to place orders without leaving their seats through QR menus or mobile applications. These studies report measurable improvements in table turnover and service accuracy by replacing in-person ordering. More advanced systems integrate QR-based ordering with queue management and real-time table availability. However, these solutions address ordering rather than delivery.
+
+Task Allocation and Zone-Based Robot Fleets
+
+To enable scaling with multiple robots, indoor fleet management research (warehouses and buildings) has explored zone-based robot allocation, including load-balancing models that assign different areas to autonomous vehicles and reinforcement-learning fleet management systems that determine task allocation in real time. This research provides the technical foundation for dividing a space into sections served by multiple robots but has been developed primarily for warehouses and buildings rather than table-service food environments.
+
+Taken together, studies on autonomous delivery robots suggest that technical advances have progressed more rapidly than operational and business research addressing how such systems can be integrated into real-world service workflows.\\
+
+\begin{table}[!h]
+\centering
+\caption{Technology Benchmarking Table.}
+\label{tab1}
+\begin{tabular}{|p{1.5cm}|p{1.4cm}|p{1.3cm}|p{1cm}|p{1.6cm}|}
+\hline
+\textbf{Solution} & \textbf{Eliminates Customer Movement} & \textbf{Automates Delivery} & \textbf{Scalable} & \textbf{Applied to Coffee/Coworking} \\
+\hline
+Human waiter (current model) & No & No & Limited & Yes \\
+\hline
+Qr menu / ordering app & Yes & No & N/A & Partial \\
+\hline
+Individual waiter robot (line + RFID) & No & Yes & No & Not reported \\
+\hline
+Zone-based robot fleet (warehouses / buildings) & N/A & Yes & Yes (by sections) & Not reported \\
+\hline
+Robocoffee (proposed solution) & Yes & Yes & N/A & Yes \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\begin{table}[!h]
+\centering
+\caption{Needs and requirements Matrix.}
+\label{tab1}
+\begin{tabular}{|p{1.6cm}|p{6.5cm}|}
+\hline
+\textbf{KPI} & \textbf{Covered by existing literature?} \\
+\hline
+Table-side delivery & Partial. Only individual waiter robots, without scaling to multiple tables \\
+\hline
+Time Compliance & Partial. Zone allocation helps, but has not been applied to coffee shops \\
+\hline
+Interruptions & No. No reference addresses eliminating customer movement in a coffee shop context \\
+\hline
+Satisfaction & Partial. Addressed separately in robot acceptance studies or QR ordering studies, but not combined \\
+\hline
+Replenishment & Not covered by any identified reference \\
+\hline
+\end{tabular}
+\end{table}
+
+Comparison: Demonstrator Module vs. Reported Solutions
+
+No reported work simultaneously addresses both ends of the problem identified in the coffee shop service system: ordering without standing up and receiving the order through a scalable fleet of section-based robots. Individual waiter robots solve physical delivery but only as standalone units; QR systems solve remote ordering but not delivery; and zone-assignment research provides the technical basis for scaling multiple robots but has never been applied to a coworking-oriented coffee shop environment.
+
+The Robocoffee proposal is distinguished by integrating these three research streams into a single system designed specifically for this context. This integration represents the primary contribution of the project compared with existing solutions reported in the literature.
+
+
+
+%=================================================================
+\section{Materials and Methods}
+\label{sec:methods}
+The subsystem architecture of the proposed product is shown in Fig.~\ref{fig:block_diagram}.
+\subsubsection{Processing and Communication Subsytem}
+\begin{itemize}
+\item An independent processing node was implemented using an ESP32 microcontroller, selected for its integrated Wi-Fi, Bluetooth, and ESP-NOW protocol capabilities. This enables low-latency peer-to-peer communication without requiring a central router, while maintaininig low power consumption and a compact form factor.
+\end{itemize}
+\subsubsection{Cup Detection Subsystem (Sensing)}
+\begin{itemize}
+\item Two sensing technologies were evaluated for detecting beverage placement and removal:
+\begin{itemize}  
+\item Infrared proximity sensor (TCRT5000): Low-cost and easy to integrate, providing direct cup detection through reflected infrared light.
+\item Load cell (1 kg) with HX711 amplifier: Measures cup weight and beverage level changes with higher accuracy, although signal filtering is required to compensate for vibrations caused by robot motion.
+\end{itemize}
+\end{itemize}
+\subsubsection{User Interface and Feedback Subsystem}
+\begin{itemize}
+\item A NeoPixel WS2812B RGB LED ring was incorporated to provide visual feedback. Status indications were defined as: green (ready), blue (cup detected/in transit), yellow (arrived and awaiting retrieval), and red (error or low battery).
+\end{itemize}
+\subsubsection{Power Supply and Management Subsystem}
+\begin{itemize}
+\item The smart holder operates independently from the robot power system using a 3.7 V, 800 mAh LiPo battery, a TP4056 USB-C charging module, and an MT3608 boost converter that supplies a regulated 5 V output to the electronics.
+\end{itemize}
+\subsubsection{Mechanical Subsystem and Mounting Interface}
+\begin{itemize}
+\item The holder structure was fabricated using 3D-printed PETG/PLA and designed to fit the robot's standard mounting pattern. A silicone/TPU anti-slip ring was added to secure the cup and improve stability during acceleration and turning maneuvers.
+\end{itemize}
+
+\begin{figure}[!h]
+\centering 
+\includegraphics[width=3.5in]{figs/Diagrma_bloques.png} \caption{Block diagram.} 
+\label{fig:block_diagram} 
+\end{figure}
+
+
+\begin{enumerate}
+    \item Functional and Non-Functional Specifications
+    Operating requirments of the smart module:
+    \begin{itemize}
+        \item Functional: What the cupholder must execute (e.g., detect mass/presence >20 g, emit CUP\_PRESENT and CUP\_ABSENT states via ESP-NOW/Wi-Fi within <200 ms, update the RGB LED ring).
+        \item Non-Functional: Design constraints (e.g., outer diameter <200 mm to fit the OAK9 robot, 4×M3×5 mounting pattern on a 100 mm PCD, total weight <350 g, sealed insulation against liquid spills).
+    \end{itemize}
+    \item Component Selection Matrix (Trade-off Matrix)
+    Table justifying design decisions by evaluating alternatives.
+    \begin{itemize}
+        \item Sensing: TCRT5000 (IR) vs. Load Cell (HX711) vs. ToF Laser (VL53L0X) under criteria such as spill resistance, immunity to vibration during motion, and cost/complexity.
+        \item Processing: Autonomous ESP32 vs. direct connection to the OAK9 board via UART/I2C.
+        \item Power supply: 1S LiPo battery + TP4056 + step-up converter vs. direct power draw from the robot.
+    \end{itemize}
+    \item Risk Matrix and Mitigation Identification
+    Subsystem's potential failure modes and the applied strategy:
+    \begin{itemize}
+        \item Risk 1: Coffee spill onto the electronics → Mitigation: sealed upper compartment with a rubber/O-ring gasket and elevated PCB.
+        \item Risk 2: Wireless disconnection/packet loss → Mitigation: local retry protocol with BLE fallback.
+        \item Risk 3: Cup tipping during OAK9 turns or braking → Mitigation: anti-slip cradle with a flexible TPU/silicone ring.
+    \end{itemize}
+\end{enumerate}
+
+\begin{table}[!h] 
+\centering 
+\caption{Bill of Materials (BOM)} \label{tab1} 
+\begin{tabular}{|p{1.5cm}|p{1.8cm}|p{1.6cm}|p{1cm}|} 
+\hline \textbf{Subsystem} & \textbf{Item / Component Specification} & \textbf{Key Function / Application} & \textbf{Qty} \\ \hline Processing and Comms & ESP32-C3 / ESP32-WROOM-32 Microcontroller & Local processing and ESP-NOW/Wi-Fi communication & 1 \\ \hline Sensing & TCRT5000 Infrared Proximity Sensor Module & Cup detection & 1 \\ \hline User interface & WS2812B NeoPixel RGB LED Ring (8--12 LEDs) & 360$^\circ$ visual order status feedback & 1 \\ \hline Power storage & 3.7V 1S LiPo Battery (800 mAh) & Power supply & 1 \\ \hline Power management & TP4056 USB-C Charge Management Board & Safe LiPo battery charging and protection & 1 \\ \hline Power regulation & MT3608 DC-DC Step-Up Boost Converter & Elevates 3.7V battery rail to steady 5V rail & 1 \\ \hline Mechanical enclosure & 3D Printed PETG/PLA Custom Housing & Physical structure and mounting interface$^{2}$ & 1 \\ 
+\hline 
+\end{tabular} 
+\end{table} 
+\vfill\null \columnbreak
+\begin{table}[!h] 
+\centering 
+\caption{Bill of Materials (BOM) (continued)}
+\label{tab2}
+\begin{tabular}{|p{1.5cm}|p{1.8cm}|p{1.6cm}|p{1cm}|}
+\hline \textbf{Subsystem} & \textbf{Item / Component Specification} & \textbf{Key Function / Application} & \textbf{Qty} \\ \hline Cup Stabilization & Flexible Silicone / TPU Anti-Slip Ring & Prevents cup tipping during movement & 1 \\ \hline Fasteners & M3 $\times$ 8 mm Hex Socket Screws & Mechanical coupling to OAK9 top pattern ($\varnothing$100 mm PCD)$^{2}$ & 1 \\ 
+\hline
+\end{tabular} 
+\end{table}
+
+%=================================================================
+\subsection*{Kinematic Modeling and Simulation}
+\label{sec:KinematicModel}
+The kinematic pose of the mobile platform carrying the smart cup-delivery module is defined as:
+$\xi_5 = [x_5,\, y_5,\, q_1]^T$
+where $(X_5, Y_6)$  represents the global position of the delivery holder center (point $O_5$) and $q_1$ denotes the chassis orientation.
+
+Unlike the midpoint of the wheel axle (point $O_1$), which suffers from mathematical singularity in position tracking, selecting the offset point $O_5$ at a distance $|r1,5| > 0$ makes the local 2×2 position transformation matrix invertible. This yields locally holonomic position kinematics, allowing instantaneous trajectory tracking without singular constraints.
+The chassis angular velocity $\dot{q_1}$ depends on the wheel radius $\rho$, the total wheelbase distance $(|r_{1,2}| + |r_{1,3}|)$, and the difference between the right and left wheel angular velocities $(\dot{q_2} - \dot{q_3})$:
+
+\[ \dot{q}_1 = \frac{\rho}{\left(\lvert r_{1,2}\rvert + \lvert r_{1,3}\rvert\right)} \cdot \left(\dot{q}_2 - \dot{q}_3\right) \]
+
+The linear velocity components along the global axes $(\dot{x_5}, \dot{y_5})$ are computed directly from the wheel angular velocities $(\dot{q_2}, \dot{q_3})$ and the orientation $q_1$:
+
+\begin{equation} \begin{aligned} \dot{x}_5 =\;& \left[ \left(\frac{\rho}{2}\right)\cos q_1 - \frac{|r_{1,5}|\rho}{|r_{1,2}|+|r_{1,3}|} \sin q_1 \right]\dot{q}_2 \\ &+ \left[ \left(\frac{\rho}{2}\right)\cos q_1 + \frac{|r_{1,5}|\rho}{|r_{1,2}|+|r_{1,3}|} \sin q_1 \right]\dot{q}_3 \end{aligned} \label{eq:x5} \end{equation} \begin{equation} \begin{aligned} \dot{y}_5 =\;& \left[ \left(\frac{\rho}{2}\right)\sin q_1 + \frac{|r_{1,5}|\rho}{|r_{1,2}|+|r_{1,3}|} \cos q_1 \right]\dot{q}_2 \\ &+ \left[ \left(\frac{\rho}{2}\right)\sin q_1 - \frac{|r_{1,5}|\rho}{|r_{1,2}|+|r_{1,3}|} \cos q_1 \right]\dot{q}_3 \end{aligned} \label{eq:y5} \end{equation}
+
+Discrete pose updates across time are calculated using first-order Euler integration with time step $\Delta t$:
+
+\begin{align}
+    x_5[k+1] &= x_5[k] + \dot{x}_5 \,\Delta t \\ y_5[k+1] &= y_5[k] + \dot{y}_5 \,\Delta t \\ q_1[k+1] &= q_1[k] + \dot{q}_1 \,\Delta t
+\end{align}
+
+\subsection*{Simulation Setup and Trajectory Results}
+To validate the kinematic behavior of the differential base before physical integration, a numerical simulation was executed in MATLAB. The simulation evaluates a three-stage motion profile over a total time $T_f = 20$ s with an integration step $\Delta t = 0.01$ s. The geometric configuration and reference points used in the model are shown in Fig.~\ref{fig:robot_architecture}. 
+\begin{itemize} 
+\item Initial linear trajectory ($t < 5$ s): Both wheels operate at equal angular velocities ($\dot{q}_2 = 2$ rad/s, $\dot{q}_3 = 2$ rad/s), producing straight-line displacement without rotation ($\dot{q}_1 = 0$). 
+\item Rotational turning maneuver ($q_1 < 2\pi$ rad): Asymmetric wheel velocities ($\dot{q}_2 = 3$ rad/s, $\dot{q}_3 = 1$ rad/s) generate chassis rotation, steering the robot through a full $360^\circ$ orientation change. 
+\item Linear recovery stage: Equal velocities ($\dot{q}_2 = 2$ rad/s, $\dot{q}_3 = 2$ rad/s) are restored to resume forward translation along the new heading. 
+\end{itemize} 
+The simulation records the trajectory coordinates $(X_5,Y_5)$ and orientation profile $Q_1(t)$, shown in Fig.~\ref{fig:q1_orientation}. Numerical results confirm smooth velocity propagation to the delivery holder center point $o_5$ without mathematical singularities, verifying that velocity transitions remain within stable limits for beverage transport. The resulting robot trajectory and final configuration are illustrated in Fig.~\ref{fig:trajectory}. 
+\begin{figure}[!h] 
+\centering 
+\includegraphics[width=3.0in]{figs/Arquitectura del robot y puntos de referencia.png} \
+\caption{Architecture and reference points.} \label{fig:robot_architecture} 
+\end{figure} 
+\begin{figure}[!h] 
+\centering 
+\includegraphics[width=3.0in]{figs/orientacionq1.png} 
+\caption{Orientation profile $q_1(t)$.}
+\label{fig:q1_orientation}
+\end{figure} 
+\begin{figure}[!h] 
+\centering 
+\includegraphics[width=3.0in]{figs/simulacion.png} \caption{Simulated robot trajectory.} 
+\label{fig:trajectory} 
+\end{figure}
+\vfill\null \columnbreak
+%=================================================================
+\section{Results}
+
+This section presents the findings concisely and precisely,
+without interpreting them in depth yet (that interpretation belongs in
+Discussion). It may be divided into subsections if the work covers
+several experiments or stages of results.
+
+\subsection{Example subsection}
+\subsubsection{Example subsubsection}
+
+Bulleted lists look like this:
+\begin{itemize}
+\item First point;
+\item Second point;
+\item Third point.
+\end{itemize}
+
+Numbered lists look like this:
+\begin{enumerate}
+\item First item;
+\item Second item;
+\item Third item.
+\end{enumerate}
+
+\subsection{Figures and Tables}
+
+All figures and tables must be cited in the text before they
+appear, for example: Figure~\ref{fig1} shows... or Table~\ref{tab1}
+summarizes...
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=2.5in]{fig1}
+\caption{Brief description of what the figure shows. The caption
+must be understandable without reading the main text.}
+\label{fig1}
+\end{figure}
+
+
+
+Example of a figure with several panels (a, b, c...), useful when
+several related images must be presented together:
+\begin{figure}[!t]
+\centering
+\subfloat[Description of panel (a).]{\includegraphics[width=1.1in]{fig1}}
+\hfil
+\subfloat[Description of panel (b).]{\includegraphics[width=1.1in]{fig1}}
+\caption{General description covering both panels. (a) Explanation
+of panel (a). (b) Explanation of panel (b).}
+\label{fig2}
+\end{figure}
+
+\subsection{Equations}
+
+Equations are numbered consecutively throughout the whole paper:
+(1), (2), (3)... Do not use roman numerals or section numbers to
+number them. Example:
+\begin{equation}
+\label{eq:example}
+y = \sum_{i=0}^{n} a_i x^i.
+\end{equation}
+To reference it in the text: see Eq.~(\ref{eq:example}).
+
+%=================================================================
+\section{Discussion}
+
+This is where the results are interpreted, not just repeated. It
+should answer:
+\begin{itemize}
+\item What do the obtained results mean?
+\item How do they compare with the state of the art cited in the
+introduction? Do they confirm, contradict, or qualify previous work?
+\item What limitations does the work have (methodological, of scope,
+of validity)?
+\item What practical or theoretical implications does the finding
+have?
+\item What future work does this open up?
+\end{itemize}
+This section can be merged with Results if your journal/course prefers
+that (check the specific instructions), but keeping them separate is
+recommended to avoid mixing "what was found" with "what it means".
+
+%=================================================================
+\section{Conclusions}
+
+A brief synthesis (not a repetition of the abstract or of the
+discussion) of the answer to the question posed in the introduction,
+and of the concrete contribution of the work. This section is not
+mandatory if the discussion already provides that closure, but it is
+recommended when the paper is long or the discussion covered several
+topics.
+
+%=================================================================
+%% Back matter sections. IEEE does not require special macros for
+%% this -- they are simple unnumbered sections before Acknowledgment.
+%% Include them when your journal/course requires them; if they do
+%% not apply, they can be omitted or left as "Not applicable".
+
+\section*{Author Contributions}
+If the paper has several authors, briefly specify each person's
+individual contribution (e.g., conceptualization, methodology,
+software, validation, formal analysis, investigation, resources, data
+curation, writing, visualization, supervision, project administration,
+funding acquisition). Authorship must be limited to those who
+contributed substantially to the reported work.
+
+\section*{Data Availability}
+State where the data, code, or materials that support the reported
+results can be found (repository, link, DOI). If no new data were
+generated, or if there are privacy or confidentiality restrictions,
+state that as well.
+
+\section*{Acknowledgment}
+Acknowledge people or institutions that supported the work but do
+not qualify as authors (technical or administrative support, in-kind
+donations, funding). If generative AI was used in preparing the
+manuscript, disclose it here with the tool name, version, and the
+specific use it was given.
+
+\section*{Conflicts of Interest}
+Choose whichever of the following applies, or adapt it to your
+case: \\
+\textbullet\ \textbf{No conflict}: state ``The authors declare no
+conflicts of interest.'' \\
+\textbullet\ \textbf{Declared conflict}: identify and declare any
+personal circumstances or interests that could be perceived as
+inappropriately influencing the representation or interpretation of
+the reported results. \\
+\textbullet\ \textbf{Role of funders}: state the role of any funders
+in the design of the study; in the collection, analyses, or
+interpretation of data; in the writing of the manuscript; or in the
+decision to publish the results. If there was no such role, state:
+``The funders had no role in the design of the study; in the
+collection, analyses, or interpretation of data; in the writing of the
+manuscript; or in the decision to publish the results.''
+
+%=================================================================
+\balance
+
+\bibliographystyle{IEEEtran}
+\bibliography{bibliography}
+
+%=================================================================
+%% Optional appendix -- uncomment if needed.
+%\appendix
+%\section{Appendix title}
+%Supplementary content that is not central to the body of the
+%paper, but is necessary to reproduce or dive deeper into it (e.g.,
+%long mathematical derivations, raw data, code). Appendix figures and
+%tables are numbered as Figure A1, Table A1, etc., and must be cited
+%in the main text.
+
+%=================================================================
+%% Author biographies (optional, common in some IEEE journals).
+%\begin{IEEEbiographynophoto}{First Last}
+%Brief biography without a photo: education, research interests.
+%\end{IEEEbiographynophoto}
+%
+%\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{fig1}}]{First Last}
+%Brief biography with a photo: education, research interests.
+%\end{IEEEbiography}
+
+\end{document}
