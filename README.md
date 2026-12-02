@@ -31,6 +31,10 @@ Main endpoints: `GET /status`, `POST /orders`, `GET /orders`, `GET /orders/{id}`
 
 > In the current version the robot motion is simulated inside the server with timers. Real OAK9 commands are sent through the library in `oak9lib-main/`.
 
+## Load Cell Module
+
+Code Load cell, developed using an ESP32 and the HX711 sensor. It measures the weight of the cup, identifies the type of coffee based on predefined weight ranges, and sends the information to the server via Wi-Fi.
+
 ## Authors
 
 Adrián R. Oviedo Norieda, Alexis E. Hernández Paredes, César A. Solano Chávez, Mauricio Pérez Narváez and Raúl Bracamontes Plasencia. Supervised by Jorge A. Lizárraga and Graciela Baca, with Luis Enrique González-Jiménez and Luis F. Luque-Vega.
