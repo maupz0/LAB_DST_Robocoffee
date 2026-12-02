@@ -34,6 +34,7 @@ Main endpoints: `GET /status`, `POST /orders`, `GET /orders`, `GET /orders/{id}`
 ## Load Cell Module
 
 Code Load cell, developed using an ESP32 and the HX711 sensor. It measures the weight of the cup, identifies the type of coffee based on predefined weight ranges, and sends the information to the server via Wi-Fi.
+The schematic includes a load cell connected to the HX711 amplifier and ADC, an ESP32-WROOM-32 microcontroller for data processing and wireless communication, a USB-C charging interface, a 3.7 V battery, an MT3608 boost converter, a power switch, and an RGB LED for visual indication.
 
 ## Authors
 
